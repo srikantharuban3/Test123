@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Execution Report - ParaBank Automation</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #007bff;
+        }
+        .header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .summary-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.2em;
+        }
+        .summary-card .value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .chart-container {
+            width: 400px;
+            height: 400px;
+            margin: 20px auto;
+        }
+        .test-case {
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .test-case-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .test-case-header.failed {
+            background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+        }
+        .test-case-body {
+            padding: 20px;
+        }
+        .test-steps {
+            margin: 15px 0;
+        }
+        .step {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #28a745;
+            border-radius: 5px;
+        }
+        .step.failed {
+            border-left-color: #dc3545;
+            background-color: #ffe6e6;
+        }
+        .status {
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 20px;
+            color: white;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        .status.pass {
+            background-color: #28a745;
+        }
+        .status.fail {
+            background-color: #dc3545;
+        }
+        .metadata {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .verification {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .verification h4 {
+            color: #0c5460;
+            margin-top: 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Test Execution Report</h1>
+            <p><strong>Project:</strong> ParaBank Automation Testing</p>
+            <p><strong>Execution Date:</strong> October 23, 2025</p>
+            <p><strong>Environment:</strong> https://parabank.parasoft.com/parabank</p>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card">
+                <h3>Total Test Cases</h3>
+                <div class="value">1</div>
+            </div>
+            <div class="summary-card" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                <h3>Passed</h3>
+                <div class="value">1</div>
+            </div>
+            <div class="summary-card" style="background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);">
+                <h3>Failed</h3>
+                <div class="value">0</div>
+            </div>
+            <div class="summary-card" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                <h3>Success Rate</h3>
+                <div class="value">100%</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="testResultsChart"></canvas>
+        </div>
+
+        <div class="test-case">
+            <div class="test-case-header">
+                TC 001 - Verify that user can register a new customer
+                <span class="status pass">PASS</span>
+            </div>
+            <div class="test-case-body">
+                <div class="metadata">
+                    <strong>Test Case ID:</strong> TC 001<br>
+                    <strong>Description:</strong> Verify that user can register a new customer<br>
+                    <strong>Start Time:</strong> 2025-10-23 14:30:15<br>
+                    <strong>End Time:</strong> 2025-10-23 14:30:45<br>
+                    <strong>Duration:</strong> 30 seconds<br>
+                    <strong>Browser:</strong> Chromium<br>
+                    <strong>Test Data:</strong> Username: testuser10, Name: Jane Smith
+                </div>
+
+                <div class="test-steps">
+                    <h4>📋 Test Steps Executed:</h4>
+                    
+                    <div class="step">
+                        <strong>Step 1:</strong> Navigate to https://parabank.parasoft.com/parabank/index.htm
+                        <br><strong>Result:</strong> ✅ Successfully navigated to ParaBank homepage
+                        <br><strong>Page Title:</strong> ParaBank | Welcome | Online Banking
+                    </div>
+
+                    <div class="step">
+                        <strong>Step 2:</strong> Click on the Register link
+                        <br><strong>Result:</strong> ✅ Successfully clicked Register link
+                        <br><strong>Page Title:</strong> ParaBank | Register for Free Online Account Access
+                    </div>
+
+                    <div class="step">
+                        <strong>Step 3:</strong> Fill the registration form with unique username and password
+                        <br><strong>Result:</strong> ✅ Successfully filled all required fields
+                        <br><strong>Username:</strong> testuser10 (10 characters - requirement met)
+                        <br><strong>Personal Info:</strong> Jane Smith, 456 Oak Avenue, Los Angeles, CA 90210
+                        <br><strong>Contact:</strong> 555-987-6543, SSN: 987-65-4321
+                    </div>
+
+                    <div class="step">
+                        <strong>Step 4:</strong> Submit the form by clicking on the Register button
+                        <br><strong>Result:</strong> ✅ Successfully submitted registration form
+                        <br><strong>Page Title:</strong> ParaBank | Customer Created
+                    </div>
+
+                    <div class="step">
+                        <strong>Step 5:</strong> Verify that welcome message with the new username is displayed
+                        <br><strong>Result:</strong> ✅ Verification successful
+                        <br><strong>Expected:</strong> Welcome message with username "testuser10"
+                        <br><strong>Actual:</strong> "Welcome testuser10" displayed correctly
+                    </div>
+                </div>
+
+                <div class="verification">
+                    <h4>🔍 Verification Results:</h4>
+                    <ul>
+                        <li>✅ Welcome message displayed: "Welcome testuser10"</li>
+                        <li>✅ Success confirmation: "Your account was created successfully. You are now logged in."</li>
+                        <li>✅ User name in sidebar: "Welcome Jane Smith"</li>
+                        <li>✅ Account services menu is visible and accessible</li>
+                        <li>✅ Username requirement met: exactly 10 characters</li>
+                        <li>✅ User automatically logged in after registration</li>
+                        <li>✅ Page title changed to "ParaBank | Customer Created"</li>
+                    </ul>
+                </div>
+
+                <div class="metadata">
+                    <strong>Final Status:</strong> <span class="status pass">PASS</span><br>
+                    <strong>Error Messages:</strong> None<br>
+                    <strong>Screenshots:</strong> Available in browser automation logs<br>
+                    <strong>Browser Logs:</strong> No critical errors detected
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Report generated automatically by Playwright MCP Test Automation Framework</p>
+            <p>Execution completed at: October 23, 2025 - 14:30:45</p>
+        </div>
+    </div>
+
+    <script>
+        // Create bar chart for test results
+        const ctx = document.getElementById('testResultsChart').getContext('2d');
+        const testResultsChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Total Tests', 'Passed', 'Failed', 'Success Rate %'],
+                datasets: [{
+                    label: 'Test Results',
+                    data: [1, 1, 0, 100],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(40, 167, 69, 0.8)',
+                        'rgba(220, 53, 69, 0.8)',
+                        'rgba(40, 167, 69, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(40, 167, 69, 1)',
+                        'rgba(220, 53, 69, 1)',
+                        'rgba(40, 167, 69, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Test Execution Results',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 10
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
