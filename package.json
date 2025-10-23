@@ -1,0 +1,36 @@
+{
+  "name": "parabank-test-automation",
+  "version": "1.0.0",
+  "description": "Automated testing for ParaBank application using Playwright",
+  "main": "test-runner.js",
+  "scripts": {
+    "test": "node test-runner.js",
+    "test:chromium": "BROWSER=chromium node test-runner.js",
+    "test:firefox": "BROWSER=firefox node test-runner.js",
+    "test:webkit": "BROWSER=webkit node test-runner.js",
+    "report": "node generate-report.js",
+    "test:all": "npm run test:chromium && npm run test:firefox && npm run test:webkit",
+    "ci": "npm run test && npm run report"
+  },
+  "keywords": [
+    "automation",
+    "testing",
+    "playwright",
+    "ci-cd",
+    "parabank"
+  ],
+  "author": "Test Automation Team",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.40.0",
+    "@playwright/test": "^1.40.0",
+    "fs-extra": "^11.1.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/srikantharuban3/Test123.git"
+  }
+}
